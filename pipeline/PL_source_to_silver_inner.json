@@ -144,7 +144,7 @@
 					"notebookPath": "/caresync-repo/adf_care_databricks/landing to broze_main",
 					"baseParameters": {
 						"source_system": {
-							"value": "@activity('Read table details').output.firstRow.soure_system",
+							"value": "@activity('Read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
 						"table_name": {
