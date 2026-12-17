@@ -18,7 +18,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "SELECT table_id from ctrl.table_config WHERE is_active=1 and source_system = @{pipeline().parameters.source_system}",
+							"value": "SELECT table_id from ctrl.table_config WHERE is_active=1 and source_system=@{pipeline().parameters.source_system}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -27,14 +27,21 @@
 					"dataset": {
 						"referenceName": "AzureSqlTable1",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "ingest all table",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": []
 			}
 		],
 		"parameters": {
 			"source_system": {
 				"type": "string",
-				"defaultValue": "neon_postgres"
+				"defaultValue": "'neon_postgres'"
 			}
 		},
 		"annotations": []
