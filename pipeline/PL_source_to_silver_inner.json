@@ -173,6 +173,8 @@
 			{
 				"name": "bronze to silver",
 				"type": "DatabricksNotebook",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "landing to bronze",
